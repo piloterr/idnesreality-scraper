@@ -15,7 +15,7 @@ import (
 
 func main() {
 	params := url.Values{}
-	params.Set("query", "Praha")
+	params.Set("query", "https://reality.idnes.cz/s/pronajem/byty/praha/")
 
 	req, _ := http.NewRequest("GET", "https://api.piloterr.com/v2/idnesreality/search?"+params.Encode(), nil)
 	req.Header.Set("x-api-key", os.Getenv("PILOTERR_API_KEY"))

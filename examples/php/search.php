@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php search.php
 
 $params = http_build_query([
-    'query' => 'Praha',
+    'query' => 'https://reality.idnes.cz/s/pronajem/byty/praha/',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/idnesreality/search?' . $params);

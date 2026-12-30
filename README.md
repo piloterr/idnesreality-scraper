@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="iDNES Reality Scraper API by Piloterr – scrape iDNES Reality data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idnesreality-scraper"><img src="images/banner.png" alt="iDNES Reality Scraper API by Piloterr – scrape iDNES Reality data as JSON" width="100%"></a>
 </p>
 
 # iDNES Reality Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr iDNES Reality Scraper API** lets you extract public data from iDNES Reality as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **iDNES Reality Property API** — Read one iDNES Reality apartment, including its price, location, area, description, and agency.
-- **iDNES Reality Search API** — List apartments for sale on iDNES Reality for a keyword or a search URL, with price and location.
+- **iDNES Reality Property API** — Read one iDNES Reality listing: price, location, coordinates, layout, area, features, photos and agency contact.
+- **iDNES Reality Search API** — Read an iDNES Reality search page from its URL: listings with price, location, area, layout and agency.
 
 Use it for listing monitoring, price benchmarks, stock sourcing or market analytics on second-hand and vehicle marketplaces.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [iDNES Reality Property API](#idnes-reality-property-api) | `/v2/idnesreality/property` | 100 | Read one iDNES Reality apartment, including its price, location, area, description, and agency. |
-| [iDNES Reality Search API](#idnes-reality-search-api) | `/v2/idnesreality/search` | 100 | List apartments for sale on iDNES Reality for a keyword or a search URL, with price and location. |
+| [iDNES Reality Property API](#idnes-reality-property-api) | `/v2/idnesreality/property` | 100 | Read one iDNES Reality listing |
+| [iDNES Reality Search API](#idnes-reality-search-api) | `/v2/idnesreality/search` | 100 | Read an iDNES Reality search page from its URL |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for listing monitoring, price benchmarks, stock sourcing or market analyt
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## iDNES Reality Property API
 
-Read one iDNES Reality apartment, including its price, location, area, description, and agency.
+Read one iDNES Reality listing: price, location, coordinates, layout, area, features, photos and agency contact.
 
 `GET | POST https://api.piloterr.com/v2/idnesreality/property` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,7 +55,7 @@ Read one iDNES Reality apartment, including its price, location, area, descripti
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | iDNES Reality apartment URL on reality.idnes.cz. |
+| `query` | string | ✅ | URL of a listing on reality.idnes.cz, with a path that starts with `/detail/`. |
 
 ### Python example
 
@@ -175,7 +175,7 @@ Example response from the API reference, abridged — real values depend on the 
   ],
   "offer_type": "prodej",
   "agency_name": "SATPO management, s.r.o.",
-  "description": "Prodej bytu 1+kk 27 m² s balkonem v rezidenční novostavbě, Praha 6\nSpeciální nabídka: parkovací stání ZDARMA ke všem bytům 3+kk až 5+kk.\n…",
+  "description": "Prodej bytu 1+kk 27 m² s balkonem v rezidenční novostavbě, Praha 6\nSpeciální nabídka Rezidence Escape.\nPři koupi bytu s dispozicí 3+kk až…",
   "seller_email": "info@satpo.cz",
   "seller_phone": "+420 702 205 205",
   "building_type": "smíšená",
@@ -188,35 +188,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `id` | string |  |
-| `url` | string |  |
-| `area` | integer |  |
-| `name` | string |  |
-| `floor` | string |  |
-| `image` | string |  |
-| `price` | integer |  |
-| `images` | string[] |  |
-| `layout` | string |  |
-| `category` | string |  |
-| `latitude` | number |  |
-| `location` | string |  |
-| `condition` | string |  |
-| `longitude` | number |  |
-| `ownership` | string |  |
-| `reference` | string |  |
-| `attributes[]` | object[] |  |
+| `id` | string | Listing ID. |
+| `url` | string | Listing URL. |
+| `area` | integer | Usable area in square metres. |
+| `name` | string | Listing title. |
+| `floor` | string | Floor. |
+| `image` | string | First photo URL. |
+| `price` | integer | Price as a number. |
+| `images` | string[] | Gallery links. |
+| `layout` | string | Room layout, such as 3+kk. |
+| `category` | string | Property category, in Czech. |
+| `latitude` | number | Latitude. |
+| `location` | string | Street and district. |
+| `condition` | string | Condition of the property. |
+| `longitude` | number | Longitude. |
+| `ownership` | string | Ownership type. |
+| `reference` | string | Listing reference number. |
+| `attributes[]` | object[] | Table of features, each with name and value. |
 | `attributes[].name` | string |  |
 | `attributes[].value` | string |  |
-| `offer_type` | string |  |
-| `agency_name` | string |  |
-| `description` | string |  |
-| `seller_email` | string |  |
-| `seller_phone` | string |  |
-| `building_type` | string |  |
+| `offer_type` | string | Sale (prodej) or rental (pronájem). |
+| `agency_name` | string | Agency or seller name. |
+| `description` | string | Listing text. |
+| `seller_email` | string | Contact email shown on the page. |
+| `seller_phone` | string | Contact phone shown on the page. |
+| `building_type` | string | Construction type. |
 
 ## iDNES Reality Search API
 
-List apartments for sale on iDNES Reality for a keyword or a search URL, with price and location.
+Read an iDNES Reality search page from its URL: listings with price, location, area, layout and agency.
 
 `GET | POST https://api.piloterr.com/v2/idnesreality/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -224,7 +224,7 @@ List apartments for sale on iDNES Reality for a keyword or a search URL, with pr
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Keyword or an iDNES Reality search URL on reality.idnes.cz. |
+| `query` | string | ✅ | URL of a search page on reality.idnes.cz. A listing URL or another website returns 400. |
 
 ### Python example
 
@@ -237,7 +237,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/idnesreality/search",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "Praha",
+        "query": "https://reality.idnes.cz/s/pronajem/byty/praha/",
     },
     timeout=120,
 )
@@ -275,7 +275,7 @@ type IdnesRealitySearch = {
 };
 
 const params = new URLSearchParams({
-  "query": "Praha",
+  "query": "https://reality.idnes.cz/s/pronajem/byty/praha/",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/idnesreality/search?${params}`, {
@@ -296,7 +296,7 @@ POST https://api.piloterr.com/v2/idnesreality/search
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "Praha"}
+{"query": "https://reality.idnes.cz/s/pronajem/byty/praha/"}
 ```
 </details>
 
@@ -308,26 +308,40 @@ Example response from the API reference, abridged — real values depend on the 
 {
   "results": [
     {
-      "id": "6ad712b80f709a293e0bff1a",
-      "url": "https://reality.idnes.cz/detail/prodej/byt/praha-6-stochovska/6ad712b80f709a293e0bff1a/",
-      "area": 27,
-      "name": "Prodej bytu 1+kk 27 m²",
-      "image": "https://sta-reality2.1gr.cz/sta/compile/thumbs/5/a/c/f88d70dd032a250d1c6ac6e122b3e.webp",
-      "price": 5490000,
-      "layout": "1+kk",
+      "id": "6b0745b3b5a94aa049000cd0",
+      "url": "https://reality.idnes.cz/detail/pronajem/byt/praha-9-nemocnicni/6b0745b3b5a94aa049000cd0/",
+      "area": 48,
+      "name": "Pronájem bytu 2+kk 48 m²",
+      "image": "https://sta-reality2.1gr.cz/sta/compile/thumbs/a/9/6/3d1bdb0f9b59bece041ad9b080db2.webp",
+      "price": 22500,
+      "layout": "2+kk",
       "category": "byt",
-      "location": "Stochovská, Praha 6 - Ruzyně",
-      "offer_type": "prodej",
-      "agency_name": "SATPO management, s.r.o.",
-      "price_display": "5 490 000 Kč"
+      "location": "Nemocniční, Praha 9 - Vysočany",
+      "offer_type": "pronájem",
+      "agency_name": "1jmreality",
+      "price_display": "22 500 Kč"
+    },
+    {
+      "id": "6b22853298d4b30b0407ea77",
+      "url": "https://reality.idnes.cz/detail/pronajem/byt/praha-3-kubelikova/6b22853298d4b30b0407ea77/",
+      "area": 57,
+      "name": "Pronájem bytu 2+1 57 m²",
+      "image": "https://sta-reality2.1gr.cz/sta/compile/thumbs/4/f/1/889ef4cc3cd93ba7c98fe9860e156.webp",
+      "price": 28000,
+      "layout": "2+1",
+      "category": "byt",
+      "location": "Kubelíkova, Praha 3 - Žižkov",
+      "offer_type": "pronájem",
+      "agency_name": "Engel & Völkers",
+      "price_display": "28 000 Kč"
     }
   ],
   "pagination": {
-    "next": "https://reality.idnes.cz/s/prodej/byty/?page=1",
+    "next": "https://reality.idnes.cz/s/pronajem/byty/praha/?page=1",
     "page": 1,
-    "per_page": 26,
+    "per_page": 25,
     "total_pages": null,
-    "total_results": 35995
+    "total_results": 2571
   }
 }
 ```
@@ -336,7 +350,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Listings of the page: id, name, url, price, price_display, location, area, layout, category, offer_type, image and agency_name. |
 | `results[].id` | string |  |
 | `results[].url` | string |  |
 | `results[].area` | integer |  |
@@ -349,7 +363,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].offer_type` | string |  |
 | `results[].agency_name` | string |  |
 | `results[].price_display` | string |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page (listings on this page), total_results, total_pages (null) and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -383,7 +397,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — iDNES Reality plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — iDNES Reality plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -399,7 +413,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/idnesreality/property` **100**, `/v2/idnesreality/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/idnesreality/property` **100**, `/v2/idnesreality/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper) for plans.
 
 ### What data does the iDNES Reality API return?
 
@@ -427,31 +441,31 @@ Use Piloterr from your own language with a typed client:
 
 ## Related scrapers
 
+- [Agriaffaires Scraper API](https://github.com/piloterr/agriaffaires-scraper)
+- [AllKeyShop Scraper API](https://github.com/piloterr/allkeyshop-scraper)
+- [Amber Scraper API](https://github.com/piloterr/amberstudent-scraper)
 - [Aqar Scraper API](https://github.com/piloterr/aqar-scraper)
-- [Automobile.tn Scraper API](https://github.com/piloterr/automobiletn-scraper)
-- [Autoplius Scraper API](https://github.com/piloterr/autoplius-scraper)
-- [AutoScout24 Scraper API](https://github.com/piloterr/autoscout24-scraper)
-- [Autotalli Scraper API](https://github.com/piloterr/autotalli-scraper)
-- [Autotrader Scraper API](https://github.com/piloterr/autotrader-scraper)
+- [Arabam Scraper API](https://github.com/piloterr/arabam-scraper)
+- [Artnet Scraper API](https://github.com/piloterr/artnet-scraper)
 - [All Piloterr scrapers on GitHub](https://github.com/piloterr)
 
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=idnesreality-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idnesreality-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=idnesreality-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>iDNES Reality is a trademark of its respective owner. This repository is not affiliated with or endorsed by iDNES Reality. Examples are released under the MIT license.</sub>
